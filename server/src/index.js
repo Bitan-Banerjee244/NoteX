@@ -5,7 +5,8 @@ import morgan from "morgan";
 import "dotenv/config";
 import userRouter from "./routes/user.route.js";
 import dns from "node:dns";
-import cookieParser from "cookie-parser"
+import cookieParser from "cookie-parser";
+import taskRouter from "./routes/todo.route.js";
 
 dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
@@ -14,10 +15,11 @@ app.use(cors());
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(morgan("dev"));
-app.use(cookieParser())
+app.use(cookieParser());
 
 // Routes
 app.use("/api/v1", userRouter);
+app.use("/api/v1", taskRouter);
 
 app.get("/health", (req, res) => {
   return res.json({ status: "ok", success: true });

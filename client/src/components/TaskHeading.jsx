@@ -2,7 +2,7 @@ import React from "react";
 import { Button } from "./ui/button";
 import { Plus } from "lucide-react";
 
-function TaskHeading() {
+function TaskHeading({ setCreateNote }) {
   return (
     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 mb-10">
       <div>
@@ -22,7 +22,10 @@ function TaskHeading() {
         </p>
       </div>
 
-      <Button className="bg-linear-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-lg shadow-blue-500/20 rounded-xl h-11 px-5">
+      <Button
+        className="bg-linear-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-lg shadow-blue-500/20 rounded-xl h-11 px-5"
+        onClick={() => setCreateNote(true)}
+      >
         <Plus size={18} className="mr-2" />
         Create Note
       </Button>

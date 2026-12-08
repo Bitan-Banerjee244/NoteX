@@ -10,7 +10,7 @@ function App() {
       <Routes>
         <Route path="/signin" element={<Signin />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/notes" element={<Notes />} />
+        <Route path="/" element={<Notes />} />
       </Routes>
     </BrowserRouter>
   );

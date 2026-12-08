@@ -80,7 +80,7 @@ const statusIcons = {
   completed: CheckCircle2,
 };
 
-function TaskCard() {
+function TaskCard({ updateNote, setUpdateNote }) {
   return (
     <div>
       {/* Search and Filters */}
@@ -170,6 +170,7 @@ function TaskCard() {
                       variant="outline"
                       size="sm"
                       className="h-8 border-zinc-700 bg-zinc-900 text-zinc-300 hover:bg-blue-500/10 hover:text-blue-400 hover:border-blue-500/40"
+                      onClick={() => setUpdateNote(true)}
                     >
                       <Pencil size={14} className="mr-2" />
                       Edit

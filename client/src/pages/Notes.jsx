@@ -1,11 +1,16 @@
-import React from "react";
+import React, { useState } from "react";
 import NoteFooter from "@/components/NoteFooter";
 import TaskCard from "@/components/TaskCard";
 import NavBar from "@/components/NavBar";
 import StatSection from "@/components/StatSection";
 import TaskHeading from "@/components/TaskHeading";
+import NoteModal from "@/components/NoteModal";
+import UpdateNote from "@/components/UpdateNote";
 
 function Notes() {
+  const [createNote, setCreateNote] = useState(false);
+  const [updateNote, setUpdateNote] = useState(false);
+
   return (
     <div className="min-h-screen bg-[#080808] text-white relative overflow-hidden">
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
@@ -16,9 +21,11 @@ function Notes() {
 
       <NavBar />
       <main className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-10">
-        <TaskHeading />
+        <TaskHeading setCreateNote={setCreateNote} />
         <StatSection />
-        <TaskCard />
+        <TaskCard updateNote={updateNote} setUpdateNote={setUpdateNote} />
+        <NoteModal createNote={createNote} setCreateNote={setCreateNote} />
+        <UpdateNote updateNote={updateNote} setUpdateNote={setUpdateNote} />
         <NoteFooter />
       </main>
     </div>

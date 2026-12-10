@@ -4,9 +4,11 @@ import { LogOut, UserRound } from "lucide-react";
 import toast from "react-hot-toast";
 import api from "@/config/axios.config";
 import { useNavigate } from "react-router-dom";
+import { useUserStore } from "@/store/store";
 
 function NavBar() {
   let navigate = useNavigate();
+  let user = useUserStore((state) => state.user);
   const handleLogout = async () => {
     try {
       await api.post("/api/v1/logout");
@@ -19,7 +21,7 @@ function NavBar() {
       );
     }
   };
-  
+
   return (
     <header className="sticky top-0 z-40 border-b border-zinc-800/80 bg-[#090909]/90 backdrop-blur-xl">
       <nav className="max-w-7xl mx-auto px-5 sm:px-8 h-19 flex items-center justify-between">
@@ -33,13 +35,19 @@ function NavBar() {
           </span>
         </div>
 
-        {/* User Section */}
+        {/* User */}
         <div className="flex items-center gap-3">
           <div className="h-9 w-9 rounded-full bg-linear-to-br from-blue-500 to-purple-600 flex items-center justify-center">
-            <UserRound size={18} className="text-white" />
+            {user ? (
+              user?.name.charAt(0).toUpperCase()
+            ) : (
+              <UserRound size={18} className="text-white" />
+            )}
           </div>
 
-          <span className="text-sm font-semibold hidden sm:block">Bitan</span>
+          <span className="text-sm font-semibold hidden sm:block">
+            {user ? user.name : "Anonymous"}
+          </span>
 
           <div className="h-6 w-px bg-zinc-800 mx-1" />
 

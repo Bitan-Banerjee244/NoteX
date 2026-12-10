@@ -10,6 +10,7 @@ import UpdateNote from "@/components/UpdateNote";
 function Notes() {
   const [createNote, setCreateNote] = useState(false);
   const [updateNote, setUpdateNote] = useState(false);
+  
 
   return (
     <div className="min-h-screen bg-[#080808] text-white relative overflow-hidden">

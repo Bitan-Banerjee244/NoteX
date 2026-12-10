@@ -1,8 +1,25 @@
 import React from "react";
 import { Button } from "./ui/button";
 import { LogOut, UserRound } from "lucide-react";
+import toast from "react-hot-toast";
+import api from "@/config/axios.config";
+import { useNavigate } from "react-router-dom";
 
 function NavBar() {
+  let navigate = useNavigate();
+  const handleLogout = async () => {
+    try {
+      await api.post("/api/v1/logout");
+      toast.success("Logged out successfully!");
+      navigate("/login");
+    } catch (error) {
+      console.log(error.response?.data?.message);
+      toast.error(
+        error.response?.data?.message || "An error occurred. Please try again.",
+      );
+    }
+  };
+  
   return (
     <header className="sticky top-0 z-40 border-b border-zinc-800/80 bg-[#090909]/90 backdrop-blur-xl">
       <nav className="max-w-7xl mx-auto px-5 sm:px-8 h-19 flex items-center justify-between">
@@ -30,6 +47,7 @@ function NavBar() {
             variant="ghost"
             size="sm"
             className="text-zinc-400 hover:text-red-400 hover:bg-red-500/10"
+            onClick={handleLogout}
           >
             <LogOut size={18} className="sm:mr-2" />
             <span className="hidden sm:block">Logout</span>

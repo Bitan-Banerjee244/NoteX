@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Card,
   CardContent,
@@ -9,9 +9,45 @@ import {
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import api from "@/config/axios.config";
+import { LoaderCircle } from "lucide-react";
+import toast from "react-hot-toast";
+import { useUserStore } from "@/store/store";
 
 function Signin() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  let setUser = useUserStore((state) => state.setUser);
+  const navigate = useNavigate();
+
+  const handleSignin = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+
+    try {
+      const response = await api.post("/api/v1/signin", {
+        name,
+        email,
+        password,
+      });
+      setName("");
+      setEmail("");
+      setPassword("");
+      setUser(response.data.user);
+      navigate("/");
+      toast.success("Account created successfully!");
+    } catch (error) {
+      console.log(error)
+      console.log(error.response?.data?.message);
+      toast.error(error.response?.data?.message || "An error occurred. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="min-h-screen relative flex items-center justify-center px-4 overflow-hidden bg-[#080808]">
       <div className="absolute w-125 h-125 bg-blue-600/10 rounded-full blur-[150px] -top-40 -left-40" />
@@ -33,7 +69,7 @@ function Signin() {
         </CardHeader>
 
         <CardContent>
-          <form className="space-y-5">
+          <form className="space-y-5" onSubmit={handleSignin}>
             <div className="space-y-2">
               <Label htmlFor="name" className="text-zinc-200">
                 Full Name
@@ -41,6 +77,8 @@ function Signin() {
               <Input
                 id="name"
                 type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
                 placeholder="Enter your name"
                 className="h-11 bg-zinc-900/80 border-zinc-800 text-white placeholder:text-zinc-500 focus-visible:border-blue-500 focus-visible:ring-2 focus-visible:ring-blue-500/20 transition-all"
               />
@@ -53,6 +91,8 @@ function Signin() {
               <Input
                 id="email"
                 type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email"
                 className="h-11 bg-zinc-900/80 border-zinc-800 text-white placeholder:text-zinc-500 focus-visible:border-blue-500 focus-visible:ring-2 focus-visible:ring-blue-500/20 transition-all"
               />
@@ -65,6 +105,8 @@ function Signin() {
               <Input
                 id="password"
                 type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
                 placeholder="Create a password"
                 className="h-11 bg-zinc-900/80 border-zinc-800 text-white placeholder:text-zinc-500 focus-visible:border-blue-500 focus-visible:ring-2 focus-visible:ring-blue-500/20 transition-all"
               />
@@ -74,7 +116,13 @@ function Signin() {
               type="submit"
               className="w-full h-11 bg-linear-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold shadow-lg shadow-blue-500/20 transition-all duration-300 hover:shadow-blue-500/40"
             >
-              Create Account
+              {loading ? (
+                <div className="flex items-center justify-center animate-spin">
+                  <LoaderCircle />
+                </div>
+              ) : (
+                "Create Account"
+              )}
             </Button>
 
             <p className="text-sm text-center text-zinc-400">

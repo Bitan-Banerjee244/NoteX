@@ -36,6 +36,7 @@ export const createUser = async (req, res) => {
       },
 
       select: {
+        id: true,
         name: true,
         email: true,
         createdAt: true,

@@ -58,7 +58,6 @@ function TaskCard({ setUpdateNote }) {
         setLoading(true);
 
         const response = await api.get("/api/v1/alltask");
-        console.log("Notes Response:", response.data);
         setNotes(response.data.tasks || []);
       } catch (error) {
         console.error(

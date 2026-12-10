@@ -33,7 +33,6 @@ function NoteModal({ createNote, setCreateNote }) {
         status,
         task,
       });
-      console.log(response.data);
       addNote(response.data.task);
       setTitle("");
       setStatus("pending");
@@ -41,7 +40,6 @@ function NoteModal({ createNote, setCreateNote }) {
       setCreateNote(false);
       toast.success(response.data.message || "Note created successfully!");
     } catch (error) {
-      console.error("Error creating note:", error);
       toast.error(
         error.response?.data?.message || "An error occurred. Please try again.",
       );

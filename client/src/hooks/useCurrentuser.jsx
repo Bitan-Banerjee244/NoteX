@@ -14,7 +14,6 @@ function useCurrentuser() {
       try {
         setIsLoading(true);
         const response = await api.get("/api/v1/me");
-        console.log(response.data);
         setUser(response.data.user);
       } catch (error) {
         console.error("Error fetching current user:", error);

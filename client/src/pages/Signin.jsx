@@ -40,7 +40,6 @@ function Signin() {
       navigate("/");
       toast.success("Account created successfully!");
     } catch (error) {
-      console.log(error)
       console.log(error.response?.data?.message);
       toast.error(error.response?.data?.message || "An error occurred. Please try again.");
     } finally {
